@@ -1,0 +1,52 @@
+/* X Hide AI - 非表示・ぼかし用CSS */
+
+.x-hide-ai-hidden {
+  display: none !important;
+}
+
+.x-hide-ai-blurred {
+  filter: blur(8px) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  position: relative;
+}
+
+.x-hide-ai-blur-wrapper {
+  position: relative;
+}
+
+.x-hide-ai-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.x-hide-ai-overlay-label {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .x-hide-ai-overlay {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .x-hide-ai-overlay-label {
+    background: rgba(255, 255, 255, 0.15);
+    color: #e7e9ea;
+  }
+}
